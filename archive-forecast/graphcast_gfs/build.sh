@@ -18,6 +18,11 @@ build/python/bin/python -m pip install --no-warn-script-location --root-user-act
 
 \cp -f run.sh build/
 
+mkdir -p build/micromamba
+tar -xjf ../install/micromamba*.tar.bz2 -C build/micromamba bin/micromamba
+MAMBA_ROOT_PREFIX="$PWD/build/micromamba" build/micromamba/bin/micromamba create --yes --no-rc --override-channels --channel conda-forge --prefix "$PWD/build/eccodes" eccodes
+rm -rf build/micromamba
+
 rm -rf src/graphcast_gfs.egg-info
 rm -rf build/bdist.linux-x86_64
 rm -rf build/lib

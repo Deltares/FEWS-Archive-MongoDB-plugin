@@ -17,4 +17,9 @@ fi
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 export XLA_PYTHON_CLIENT_ALLOCATOR=platform
 
+export ECCODES_DIR="$( cd "$d" && pwd )/eccodes"
+export ECCODES_DEFINITION_PATH="$ECCODES_DIR/share/eccodes/definitions"
+export ECCODES_SAMPLES_PATH="$ECCODES_DIR/share/eccodes/samples"
+export FINDLIBS_DISABLE_PACKAGE=yes
+
 "$d/python/bin/python" -m graphcast_gfs --config_path "$1" --weights_path "$2"
