@@ -15,7 +15,7 @@ dask
 dinosaur-dycore
 dm-haiku
 dm-tree
-gdm-xarray-jax @ git+https://github.com/google-deepmind/xarray_jax.git@v0.1.1
+gdm-xarray-jax @ https://github.com/google-deepmind/xarray_jax/archive/refs/tags/v0.1.1.zip
 fiddle
 h5netcdf
 jraph
