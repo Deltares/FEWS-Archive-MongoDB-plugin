@@ -20,7 +20,10 @@ build/python/bin/python -m pip install --no-warn-script-location --root-user-act
 
 mkdir -p build/micromamba
 tar -xjf ../install/micromamba*.tar.bz2 -C build/micromamba bin/micromamba
-MAMBA_ROOT_PREFIX="$PWD/build/micromamba" build/micromamba/bin/micromamba create --yes --no-rc --override-channels --channel conda-forge --prefix "$PWD/build/eccodes" eccodes
+MAMBA_ROOT_PREFIX="$PWD/build/micromamba" build/micromamba/bin/micromamba create --yes --no-rc --override-channels --channel conda-forge --prefix "$PWD/build/micromamba/eccodes" eccodes=2.50.0
+mkdir -p build/eccodes/lib build/eccodes/share/eccodes/definitions
+cp -L build/micromamba/eccodes/lib/{libeccodes.so,libaec.so.0,libjasper.so.7,libjpeg.so.8,libpng16.so.16,libz.so.1} build/eccodes/lib/
+cp -r build/micromamba/eccodes/share/eccodes/definitions/{boot.def,boot_extra.def,parameters_version.def,param_limits.def,empty_template.def,common,grib2} build/eccodes/share/eccodes/definitions/
 rm -rf build/micromamba
 
 rm -rf src/weathernext_ifs.egg-info
